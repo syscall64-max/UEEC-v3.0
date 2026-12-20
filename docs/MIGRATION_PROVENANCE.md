@@ -1,0 +1,65 @@
+# Migration provenance
+
+Source repository: syscall64-max/UEEC
+Source commit: a94c867959bc627624814ec1da4ffb459cd839ce
+Source subtree: UEEC_3.0
+Source tree: 476fd7008f31e15890bf217370cf83199e8b1c8b
+Destination: syscall64-max/UEEC-v3.0
+Mapping: subtree-relative paths become repository-relative paths.
+No source deletion or history rewrite. Source history remains accessible in the original repository. This is a snapshot import, not a full Git history migration.
+
+## Original Git blob IDs
+
+```
+0a0e5425bbeb85e764edfebe5f609b1058598c17  Core/Headers/ueec.h
+f37510937b6bada59bf0b31b956655b37a6494a6  Core/Headers/ueec3_file_spans.h
+481572d0afe90e2b0c658fc1f2e2683e4adacdda  Core/Headers/ueec3_header_plan.h
+d6720ea66e2450b8bcdbf82305f3e96b5f43c726  Core/Headers/ueec3_header_size.h
+31ff1252b743407431ecadc26dbb16e6aaae4e41  Core/Headers/ueec3_metadata.h
+e76e8734b6ccca2f837548b16f766a7b3b8669c7  Core/Headers/ueec3_metadata_read.h
+e44df6a6d0b86b597157d7db60e0c9fb497f6623  Core/Headers/ueec3_metadata_validate.h
+1ca253c244d5f80923d1c64d633b07a7ed0886cc  Core/Headers/ueec3_policy.h
+21223a62ec877af7791f3ed9426712b0acb5dfef  Core/Headers/ueec3_size.h
+82d197036513f931580918bf0cc5bd8163cb5010  Core/Headers/ueec3_size_accounting.h
+7df56248aa774789f62911bd1a04295adc187e59  Core/Headers/ueec3_structure.h
+ff67c70e82dcb1aad28f7773b78f1af8f3cd1fc5  Core/Headers/ueec3_wire.h
+e96850bd3f558d72fa3520151d984dfd1558da9a  Core/Specification/DESIGN_DECISIONS_20261215.md
+8949e45b05e4cd1363461bf68b01b50f31837ec4  Core/Specification/DEVELOPMENT_PROCESS.md
+330feb61118dfed602155d0721ad7a7515d15ff1  Core/Specification/FORMAT.md
+d8e15e64105032fd31d995b8adc17a8bced39e4c  Linux/CPU/01_Shellcodes/01_Exit/.gitignore
+c7374cb5a4451c361176c29c7273ebc771b9b937  Linux/CPU/01_Shellcodes/01_Exit/Benchmarks/README.md
+fc3160ffd3a946f566e3daefa95361058972d07f  Linux/CPU/01_Shellcodes/01_Exit/Comparison/ELF/README.md
+633107991f5a23f1b8b82ed8620732d6885f6f84  Linux/CPU/01_Shellcodes/01_Exit/Comparison/Mach-O/README.md
+b193b7be02a482c0de0cb274424720a159ff4bb4  Linux/CPU/01_Shellcodes/01_Exit/Comparison/PE/README.md
+7a476cfd07008f472a2fb770e125f970cea8c0cd  Linux/CPU/01_Shellcodes/01_Exit/Generators/README.md
+31711ce3907361e208eda714db6c55f41176ce83  Linux/CPU/01_Shellcodes/01_Exit/Loaders/README.md
+02ed15a80a0ddb4c5d348ab9c6888cd8b1c1d05c  Linux/CPU/01_Shellcodes/01_Exit/MachineCode/README.md
+1277804e5d13594bc58749ba1860916fbb4bbe05  Linux/CPU/01_Shellcodes/01_Exit/Makefile
+5635fc4f5204319d6878466396f6fcef8d888444  Linux/CPU/01_Shellcodes/01_Exit/README.md
+0de4be1878474ab16a1d6caa91afa35de63d5414  Linux/CPU/01_Shellcodes/01_Exit/Results/README.md
+326d5105525c40d4f9b7ad1818b3055c5f08a09b  Linux/CPU/01_Shellcodes/01_Exit/Results/metadata-20261214.md
+95dd4f17faa90a359b52d708a7dbbc28e5c0e7c1  Linux/CPU/01_Shellcodes/01_Exit/Tests/LOCAL_TESTS.md
+42dbd10588812f09ef154539c5fbf3ec293cf803  Linux/CPU/01_Shellcodes/01_Exit/Tests/README.md
+6a9a87b7dd228f65e512ac29f28df7acedba9867  Linux/CPU/01_Shellcodes/01_Exit/Tests/create_matrix.py
+4a39c9a68d0a5913ab43383f1d116b2237eb2f63  Linux/CPU/01_Shellcodes/01_Exit/Tests/test_file_spans.c
+d4334dc843206df121adfb6019c355277d33fdf1  Linux/CPU/01_Shellcodes/01_Exit/Tests/test_fixture_io.c
+3ed3c3f90c8fe18c82d1eccee67b064596e499e7  Linux/CPU/01_Shellcodes/01_Exit/Tests/test_header_plan.c
+2c2686be33626c37c80e5943adc2aa62edd179a9  Linux/CPU/01_Shellcodes/01_Exit/Tests/test_header_size.c
+4cb9afe68144f62a2c5dbd7848fcc8c34e26a7ed  Linux/CPU/01_Shellcodes/01_Exit/Tests/test_integration.c
+22473fa0ae4fa4b4d13a7be5dcc4a5c6dd3d8d7b  Linux/CPU/01_Shellcodes/01_Exit/Tests/test_metadata.c
+fe5feb855da40bc36497a4e62afb8908a8c387db  Linux/CPU/01_Shellcodes/01_Exit/Tests/test_metadata_read.c
+532357cda3aa68757e3ca057103d5eb9eef95e93  Linux/CPU/01_Shellcodes/01_Exit/Tests/test_metadata_validate.c
+44cdab1e8de939961575c175f6a7e4402ad70994  Linux/CPU/01_Shellcodes/01_Exit/Tests/test_policy.c
+56ab54b384584897025d6ca2fcce79c02da36a64  Linux/CPU/01_Shellcodes/01_Exit/Tests/test_size_accounting.c
+e2eca4cd636c035ce7907d8a2bbe20978c2e2c2b  Linux/CPU/01_Shellcodes/01_Exit/Tests/test_structure.c
+b1e24676ddcddb3939f21a7a941136b729cf17bc  Linux/CPU/01_Shellcodes/01_Exit/Tests/test_wire.c
+e4463c6ac496f6b57e4a4d06963d676907fb80ac  Linux/DSP/README.md
+93b57b09498f396c44210cc1fb2b36581dd5e4f3  Linux/FPGA/README.md
+a2ecb84cac1906ee2edac5a9b431f02a117f2448  Linux/GPU/README.md
+746b0cf88cab0fec40d57370a61641a40feacc68  Linux/MPU/README.md
+4f38f4fbb171fbfc4d16713d7bbcf1e0573f0d95  Linux/NPU/README.md
+f9546c061a979cb981ef7ec4f50a9011b8233e64  Linux/TPU/README.md
+b813de26e00bc6ad4088533efccbe434629314cc  Linux/VM/README.md
+f56dcb82fd600244aa69000df86a545a5190eed1  README.md
+fd0f38c67f010cd1137c021ff253e8b75dfd50ad  LICENSE
+```
