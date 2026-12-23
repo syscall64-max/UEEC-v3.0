@@ -4,8 +4,8 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: 5565dd2
-- Development branch: stage-05-relocation-analysis
+- Current main baseline: cca5009
+- Development branch: stage-06-multiple-objects
 - Development started: 2026-12-22
 - Last updated: 2026-12-23
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
@@ -26,7 +26,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 03 | Uninitialized data section | Static validation completed |
 | 04 | Functions and symbol tables | Static validation completed |
 | 05 | Relocation analysis | Validation completed |
-| 06 | Multiple object modules | Planned |
+| 06 | Multiple object modules | Validation completed |
 | 07 | Multi-architecture analysis | Planned |
 
 ## Stage 00 — Experimental Results
@@ -183,6 +183,42 @@ machine code for the supported experimental cases.
 Relocation application is independent of automatic
 symbol resolution and runtime loading.
 
+## Stage 06 — Experimental Results
+
+Location: Linux/Base/06_multiple_objects/
+
+Date: 2026-12-23
+
+- Compiler: GCC 15.2.0
+- Linker: GNU ld 2.46
+- Independent ELF object modules: 3
+- Total ELF object size: 2768 bytes
+- Total machine-code payload: 54 bytes
+- Reference executable ELF size: 13032 bytes
+- Defined function symbols: 3
+- Undefined global symbol references: 2
+- Symbol resolution: PASS (2/2)
+- Relocation application: PASS (2/2)
+- Symbol Resolver tests: PASS (21/21)
+- Relocation regression tests: PASS (31/31)
+- GNU ld negative tests: PASS (2/2)
+- Machine-code comparisons: PASS (3/3)
+- Rebuild SHA-256 comparison: PASS (11/11)
+- Stage 05 SHA-256 comparison: PASS (24/24)
+- Total final checks: PASS (92/92)
+- Previous-stage tracked files: unchanged
+- Automatic ELF parsing: NOT IMPLEMENTED
+- Automatic section placement: NOT IMPLEMENTED
+- Relocated payload execution: NOT RUN
+
+See [Stage 06 experimental record](Linux/Base/06_multiple_objects/README.md).
+
+The symbol resolver and the existing relocation engine
+operate as independent, reusable components.
+
+The current experiment uses manually described
+symbol definitions, relocations and section addresses.
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -201,9 +237,9 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 05 documentation and artifacts.
-2. Obtain owner approval for the Stage 05 commit.
+1. Review Stage 06 documentation and artifacts.
+2. Obtain owner approval for the Stage 06 commit.
 3. Verify repository-level GitHub Actions disablement.
-4. Push and open Stage 05 pull request after approval.
+4. Push and open Stage 06 pull request after approval.
 5. Merge after owner review and approval.
-6. Begin Stage 06 — Multiple Object Modules.
+6. Begin Stage 07 — Multi-architecture Analysis.
