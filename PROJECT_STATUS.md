@@ -4,10 +4,10 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: e1c8bda
-- Development branch: stage-01-write-analysis
+- Current main baseline: 9c6e280
+- Development branch: stage-02-data-analysis
 - Development started: 2026-12-22
-- Last updated: 2026-12-22
+- Last updated: 2026-12-23
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
 
 ## Research Objective
@@ -22,7 +22,7 @@ The original UEEC repository is preserved as an independent research foundation.
 |---|---|---|
 | 00 | Minimal ELF object and exit system call | Static validation completed |
 | 01 | Write system call and read-only data | Static validation completed |
-| 02 | Initialized data section | Planned |
+| 02 | Initialized data section | Static validation completed |
 | 03 | Uninitialized data section | Planned |
 | 04 | Functions and symbol tables | Planned |
 | 05 | Relocation analysis | Planned |
@@ -67,6 +67,35 @@ Location: Linux/Base/01_write/
 
 See [Stage 01 experimental record](Linux/Base/01_write/README.md).
 
+## Stage 02 — Experimental Results
+
+Location: Linux/Base/02_data/
+
+Date: 2026-12-23
+
+- Compiler: GCC 15.2.0
+- Compilation modes: non-PIE and PIE
+- ELF object size: 1064 bytes each
+- Non-PIE machine code size: 36 bytes
+- PIE machine code size: 38 bytes
+- Initialized data size: 7 bytes each
+- Section headers: 10 per object
+- Symbol table entries: 5 per object
+- Relocation entries: 2 per object
+- Non-PIE relocations: R_X86_64_32 and R_X86_64_PC32
+- PIE relocations: two R_X86_64_PC32 entries
+- Rebuild SHA-256 comparison: PASS (6/6)
+- Non-PIE / PIE data comparison: PASS
+- Stage 01 / Stage 02 data comparison: PASS
+- Relocation application: NOT RUN
+- Runtime execution: NOT RUN
+
+See [Stage 02 experimental record](Linux/Base/02_data/README.md).
+
+Identical initial content may have different section attributes.
+Potential content sharing must preserve independent writable
+runtime state where required.
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -85,9 +114,9 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 01 documentation and artifacts.
-2. Obtain owner approval for the Stage 01 commit.
+1. Review Stage 02 documentation and artifacts.
+2. Obtain owner approval for the Stage 02 commit.
 3. Verify repository-level GitHub Actions disablement.
-4. Push and open Stage 01 pull request after approval.
+4. Push and open Stage 02 pull request after approval.
 5. Merge after owner review and approval.
-6. Begin Stage 02 — Initialized Data.
+6. Begin Stage 03 — Uninitialized Data (.bss).
