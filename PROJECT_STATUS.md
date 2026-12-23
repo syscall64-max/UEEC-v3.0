@@ -4,8 +4,8 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: 9c6e280
-- Development branch: stage-02-data-analysis
+- Current main baseline: 27d6882
+- Development branch: stage-03-bss-analysis
 - Development started: 2026-12-22
 - Last updated: 2026-12-23
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
@@ -23,7 +23,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 00 | Minimal ELF object and exit system call | Static validation completed |
 | 01 | Write system call and read-only data | Static validation completed |
 | 02 | Initialized data section | Static validation completed |
-| 03 | Uninitialized data section | Planned |
+| 03 | Uninitialized data section | Static validation completed |
 | 04 | Functions and symbol tables | Planned |
 | 05 | Relocation analysis | Planned |
 | 06 | Multiple object modules | Planned |
@@ -96,6 +96,34 @@ Identical initial content may have different section attributes.
 Potential content sharing must preserve independent writable
 runtime state where required.
 
+## Stage 03 — Experimental Results
+
+Location: Linux/Base/03_bss/
+
+Date: 2026-12-23
+
+- Compiler: GCC 15.2.0
+- Compilation modes: non-PIE and PIE
+- ELF object size: 1056 bytes each
+- Non-PIE machine code size: 36 bytes
+- PIE machine code size: 38 bytes
+- BSS file payload size: 0 bytes
+- BSS memory size: 4096 bytes
+- BSS alignment: 32 bytes
+- BSS type: SHT_NOBITS
+- Section headers: 10 per object
+- Symbol table entries: 5 per object
+- Relocation entries: 2 per object
+- Rebuild SHA-256 comparison: PASS (4/4)
+- Cross-stage relocation comparison: PASS (2/2)
+- Relocation application: NOT RUN
+- Runtime execution: NOT RUN
+
+See [Stage 03 experimental record](Linux/Base/03_bss/README.md).
+
+File payload size, required memory size and initialization
+policy must be considered independently.
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -114,9 +142,9 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 02 documentation and artifacts.
-2. Obtain owner approval for the Stage 02 commit.
+1. Review Stage 03 documentation and artifacts.
+2. Obtain owner approval for the Stage 03 commit.
 3. Verify repository-level GitHub Actions disablement.
-4. Push and open Stage 02 pull request after approval.
+4. Push and open Stage 03 pull request after approval.
 5. Merge after owner review and approval.
-6. Begin Stage 03 — Uninitialized Data (.bss).
+6. Begin Stage 04 — Functions and Symbol Tables.
