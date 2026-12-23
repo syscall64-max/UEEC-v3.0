@@ -4,8 +4,8 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: 27d6882
-- Development branch: stage-03-bss-analysis
+- Current main baseline: 62f17c4
+- Development branch: stage-04-functions-analysis
 - Development started: 2026-12-22
 - Last updated: 2026-12-23
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
@@ -24,7 +24,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 01 | Write system call and read-only data | Static validation completed |
 | 02 | Initialized data section | Static validation completed |
 | 03 | Uninitialized data section | Static validation completed |
-| 04 | Functions and symbol tables | Planned |
+| 04 | Functions and symbol tables | Static validation completed |
 | 05 | Relocation analysis | Planned |
 | 06 | Multiple object modules | Planned |
 | 07 | Multi-architecture analysis | Planned |
@@ -124,6 +124,35 @@ See [Stage 03 experimental record](Linux/Base/03_bss/README.md).
 File payload size, required memory size and initialization
 policy must be considered independently.
 
+## Stage 04 — Experimental Results
+
+Location: Linux/Base/04_functions/
+
+Date: 2026-12-23
+
+- Compiler: GCC 15.2.0
+- Function symbols: 3 per object
+- Monolithic ELF object size: 1096 bytes
+- Modular ELF object size: 1376 bytes
+- Monolithic CODE payload: 68 bytes
+- Modular CODE payload: 46 bytes
+- Monolithic internal padding: 22 bytes
+- Symbol table entries: 5 / 6
+- Relocation entries: 1 / 2
+- Relocation types: R_X86_64_PC32 and R_X86_64_PLT32
+- Rebuild SHA-256 comparison: PASS (6/6)
+- Helper function byte comparison: PASS (2/2)
+- Entry function comparison: PASS
+- Relocation application: NOT RUN
+- Runtime execution: NOT RUN
+
+See [Stage 04 experimental record](Linux/Base/04_functions/README.md).
+
+Monolithic and modular CODE organization have different
+metadata, alignment and relocation requirements.
+
+Both models remain candidates for the UEEC format.
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -142,9 +171,9 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 03 documentation and artifacts.
-2. Obtain owner approval for the Stage 03 commit.
+1. Review Stage 04 documentation and artifacts.
+2. Obtain owner approval for the Stage 04 commit.
 3. Verify repository-level GitHub Actions disablement.
-4. Push and open Stage 03 pull request after approval.
+4. Push and open Stage 04 pull request after approval.
 5. Merge after owner review and approval.
-6. Begin Stage 04 — Functions and Symbol Tables.
+6. Begin Stage 05 — Relocation Analysis.
