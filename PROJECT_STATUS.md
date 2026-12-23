@@ -4,8 +4,8 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: 62f17c4
-- Development branch: stage-04-functions-analysis
+- Current main baseline: 5565dd2
+- Development branch: stage-05-relocation-analysis
 - Development started: 2026-12-22
 - Last updated: 2026-12-23
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
@@ -25,7 +25,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 02 | Initialized data section | Static validation completed |
 | 03 | Uninitialized data section | Static validation completed |
 | 04 | Functions and symbol tables | Static validation completed |
-| 05 | Relocation analysis | Planned |
+| 05 | Relocation analysis | Validation completed |
 | 06 | Multiple object modules | Planned |
 | 07 | Multi-architecture analysis | Planned |
 
@@ -153,6 +153,36 @@ metadata, alignment and relocation requirements.
 
 Both models remain candidates for the UEEC format.
 
+## Stage 05 — Experimental Results
+
+Location: Linux/Base/05_relocations/
+
+Date: 2026-12-23
+
+- Compiler: GCC 15.2.0
+- Linker: GNU ld 2.46
+- Relocation engine: GNU C11
+- Supported relocation types: R_X86_64_32,
+  R_X86_64_PC32 and statically resolved R_X86_64_PLT32
+- Reference ELF files: 8
+- Relocation operations: PASS (13/13)
+- GNU ld binary comparison: PASS (8/8)
+- Boundary and overflow tests: PASS (31/31)
+- Previous-stage SHA-256 comparison: PASS (22/22)
+- Rebuild SHA-256 comparison: PASS (24/24)
+- Previous-stage tracked files: unchanged
+- Automatic ELF parsing: NOT IMPLEMENTED
+- Automatic symbol resolution: NOT IMPLEMENTED
+- Relocated payload execution: NOT RUN
+
+See [Stage 05 experimental record](Linux/Base/05_relocations/README.md).
+
+The relocation engine reproduces the GNU ld reference
+machine code for the supported experimental cases.
+
+Relocation application is independent of automatic
+symbol resolution and runtime loading.
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -171,9 +201,9 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 04 documentation and artifacts.
-2. Obtain owner approval for the Stage 04 commit.
+1. Review Stage 05 documentation and artifacts.
+2. Obtain owner approval for the Stage 05 commit.
 3. Verify repository-level GitHub Actions disablement.
-4. Push and open Stage 04 pull request after approval.
+4. Push and open Stage 05 pull request after approval.
 5. Merge after owner review and approval.
-6. Begin Stage 05 — Relocation Analysis.
+6. Begin Stage 06 — Multiple Object Modules.
