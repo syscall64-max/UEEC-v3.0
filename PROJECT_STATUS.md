@@ -4,8 +4,8 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: cca5009
-- Development branch: stage-06-multiple-objects
+- Current main baseline: bcf6bf5
+- Development branch: stage-07-multi-architecture
 - Development started: 2026-12-22
 - Last updated: 2026-12-23
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
@@ -27,7 +27,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 04 | Functions and symbol tables | Static validation completed |
 | 05 | Relocation analysis | Validation completed |
 | 06 | Multiple object modules | Validation completed |
-| 07 | Multi-architecture analysis | Planned |
+| 07 | Multi-architecture analysis | Static validation completed |
 
 ## Stage 00 — Experimental Results
 
@@ -219,6 +219,43 @@ operate as independent, reusable components.
 The current experiment uses manually described
 symbol definitions, relocations and section addresses.
 
+## Stage 07 — Experimental Results
+
+Location: Linux/Base/07_multi_architecture/
+
+Date: 2026-12-23
+
+- Compiler: GCC 15.2.0
+- Target configurations: 8
+- ISA families: x86, AArch64, ARM and RISC-V
+- ELF classes: ELF32 and ELF64
+- Data models: LP64 and ILP32
+- Byte orders: Little Endian and Big Endian
+- Experimental C source files: 5
+- ELF objects: 38
+- Raw binary artifacts: 62
+- Relocation records observed: 35
+- RISC-V relaxation records: 6
+- Previous-stage SHA-256 comparison: PASS (57/57)
+- Original artifact SHA-256 comparison: PASS (100/100)
+- Original artifact validation: PASS (16/16)
+- Rebuild SHA-256 comparison: PASS (100/100)
+- Rebuilt artifact validation: PASS (16/16)
+- Total verification check invocations: PASS (289/289)
+- Previous-stage tracked files: unchanged
+- Target payload execution: NOT RUN
+- New relocation application: NOT RUN
+- Automatic ELF parsing: NOT IMPLEMENTED
+
+See [Stage 07 experimental record](Linux/Base/07_multi_architecture/README.md).
+
+ISA, ABI, data model, pointer width, byte order,
+section alignment and operating system conventions
+must be considered independently.
+
+The research records candidate requirements without
+finalizing the UEEC binary format.
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -237,9 +274,9 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 06 documentation and artifacts.
-2. Obtain owner approval for the Stage 06 commit.
+1. Review Stage 07 documentation and artifacts.
+2. Obtain owner approval for the Stage 07 commit.
 3. Verify repository-level GitHub Actions disablement.
-4. Push and open Stage 06 pull request after approval.
+4. Push and open Stage 07 pull request after approval.
 5. Merge after owner review and approval.
-6. Begin Stage 07 — Multi-architecture Analysis.
+6. Review accumulated research and approve the next development phase.
