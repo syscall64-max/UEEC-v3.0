@@ -4,8 +4,8 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: 31ef62b
-- Development branch: stage-08-elf-parser
+- Current main baseline: 39c27f0
+- Development branch: stage-09-ir
 - Development started: 2026-12-22
 - Last updated: 2026-12-27
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
@@ -29,7 +29,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 06 | Multiple object modules | Validation completed |
 | 07 | Multi-architecture analysis | Static validation completed |
 | 08 | Multi-architecture ELF parser | Validation completed |
-| 09 | Intermediate Representation (IR) | Planned |
+| 09 | Intermediate Representation (IR) | Validation completed |
 | 10 | UEEC container format | Planned |
 | 11 | ELF-to-UEEC converter | Planned |
 | 12 | UEEC reader and validator | Planned |
@@ -324,6 +324,62 @@ ELF parsing, IR construction, serialization,
 symbol resolution, relocation and runtime loading
 remain separate architectural responsibilities.
 
+## Stage 09 — Experimental Results
+
+Location: Linux/Base/09_ir/
+
+Validation date: 2026-12-27
+
+- Implementation language: C17
+- Functional IR modules: 10
+- Standard test programs: 21
+- Inspection utilities: 1
+- Target configurations: 8
+- Imported ELF ET_REL objects: 49
+- Rejected ET_EXEC objects: 9
+- Imported sections: 511
+- Imported symbols: 399
+- Imported relocations: 50
+- Explicit addends: 43
+- Implicit addends: 7
+- File-backed payload bytes: 19908
+- Logical zero-fill bytes: 40960
+- Total logical storage bytes: 60868
+- Standard test groups: PASS (1456/1456)
+- Independent field comparisons: PASS (1127/1127)
+- Synthetic allocation failure points: PASS (45/45)
+- Importer allocation failure points: PASS (779/779)
+- Truncated input prefixes: PASS (10172/10172)
+- Targeted malformed mutations: PASS (64/64)
+- Tracked live allocation blocks: 0
+- Sanitizer standard test groups: PASS (1456/1456)
+- Sanitized ET_REL corpus: PASS (49/49)
+- Sanitized ET_EXEC rejection: PASS (9/9)
+- Previous-stage SHA-256 comparison: PASS (157/157)
+- Complete regression rebuild: PASS
+- Previous-stage tracked files: unchanged
+- UEEC serialization: NOT IMPLEMENTED
+- Automatic symbol resolution: NOT IMPLEMENTED
+- Relocation application by the importer: NOT IMPLEMENTED
+- Target payload execution: NOT RUN
+
+See [Stage 09 experimental record](Linux/Base/09_ir/README.md)
+and [IR design proposal](Linux/Base/09_ir/DESIGN.md).
+
+The Intermediate Representation owns imported
+payloads, metadata and names independently
+of the original ELF file buffer.
+
+The validated implementation preserves
+module-local section, symbol and relocation
+identities across eight target configurations.
+
+The reported validation categories overlap
+and are not a sum of unique independent tests.
+
+The IR is an in-memory representation.
+It does not define the final UEEC container format.
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -347,10 +403,10 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 08 documentation and artifacts.
-2. Obtain owner approval for the Stage 08 commit.
+1. Review Stage 09 documentation and artifacts.
+2. Obtain owner approval for the Stage 09 commit.
 3. Verify repository-level GitHub Actions disablement.
-4. Push and open Stage 08 pull request after approval.
+4. Push and open Stage 09 pull request after approval.
 5. Merge after owner review and approval.
 6. Synchronize the local main baseline.
-7. Begin Stage 09 — Intermediate Representation (IR).
+7. Begin Stage 10 — UEEC Container Format.
