@@ -53,8 +53,31 @@ typedef struct UEEC_PACKED {
 The version occupies bits 0–6 of byte 4.
 The endian indicator occupies bit 7.
 
-The exact four-byte magic value and the new wire
-version remain open decisions.
+## Magic Signature and Wire Version
+
+The magic signature is UEEC.
+
+    55 45 45 43
+
+    #define UEEC_MAGIC_SIZE 4u
+    #define UEEC_MAGIC_INIT { 0x55, 0x45, 0x45, 0x43 }
+
+    #define UEEC_VERSION       1u
+    #define UEEC_ENDIAN_LITTLE 0u
+    #define UEEC_ENDIAN_BIG    1u
+
+The magic signature has no terminating NUL byte.
+It is independent of byte order.
+
+Wire version 1 is independent of project generation.
+
+| Byte order | Header byte 4 |
+|---|---|
+| Little-endian | 0x01 |
+| Big-endian | 0x81 |
+
+Historical _GM signatures must not be interpreted
+as the new UEEC wire format.
 
 ## Format Field
 
@@ -156,9 +179,6 @@ field definitions remain unchanged.
 | Structure | Size |
 |---|---:|
 | ueec_package_info | 6 bytes |
-| ueec_pl16 | 4 bytes |
-| ueec_pl32 | 6 bytes |
-| ueec_pl64 | 10 bytes |
 | ueec_sh16 | 6 bytes |
 | ueec_sh32 | 10 bytes |
 | ueec_sh64 | 18 bytes |
@@ -173,10 +193,17 @@ typedef struct UEEC_PACKED {
 } ueec_package_info, *pueec_package_info;
 ```
 
-### Package Layout
+### Historical Package Layout — Deferred
 
-The existing Package Layout field definitions
-are preserved.
+The historical Package Layout declarations are
+retained for reference only.
+
+They are not part of the base container wire format.
+
+No mandatory load-address table is stored.
+
+Specialized loading optimizations may be investigated
+after the existing UEEC functionality is reproduced.
 
 ```c
 typedef struct UEEC_PACKED {
@@ -236,6 +263,235 @@ typedef struct UEEC_PACKED {
 } ueec_sh64, *pueec_sh64;
 ```
 
+## File Organization
+
+The remaining tables preserve their historical
+UEEC ordering.
+
+1. File Header.
+2. Package Headers.
+3. Package Info records.
+4. Section Headers.
+5. Name Lengths.
+6. Package Name Indexes.
+7. Name Data.
+8. Section Data.
+
+The mandatory Package Layout table is omitted.
+
+### Table Dimensions
+
+| Identifier | Meaning |
+|---|---|
+| P | Package count |
+| M | Package Info record count |
+| S | Global section count |
+| N | Name count |
+| W | Format-selected integer width in bytes |
+| L | Total name-data size in bytes |
+
+    W = 2^(format + 1)
+
+W may be calculated only after validating that
+the encoded format is supported.
+
+### Table Sizes
+
+| Table | Size in bytes |
+|---|---|
+| File Header | 10 |
+| Package Headers | 6 * P |
+| Package Info | 6 * M |
+| Section Headers | (2 + 2 * W) * S |
+| Name Lengths | N |
+| Package Name Indexes | 2 * P |
+| Name Data | L |
+
+The total metadata size is:
+
+    metadata_size =
+        10
+        + 6 * P
+        + 6 * M
+        + (2 + 2 * W) * S
+        + N
+        + 2 * P
+        + L
+
+Metadata tables are contiguous and appear
+in the specified order.
+
+### Package and Section Relationships
+
+Each package implicitly references global section 0,
+the shared HEADER section.
+
+Explicit Package Info records must not reference
+global section 0.
+
+The stored package section_count represents
+the actual section count minus one.
+
+    M = sum(package.section_count)
+
+Explicit mapping indexes must reference existing packages.
+
+Global section indexes are contiguous, starting at 0.
+Multiple packages may reference the same global section.
+
+If explicit mapping records exist:
+
+    S = 1 + maximum global section index
+
+If no explicit mapping records exist:
+
+    S = 1
+
+Every nonzero global section index must be referenced.
+
+Package-local section numbering follows the order
+of its explicit Package Info records.
+
+Local section 0 refers to the shared HEADER.
+
+### Name Data
+
+The name lengths are stored as unsigned bytes.
+
+    L = sum(name_lengths)
+
+Package name indexes are 16-bit values.
+
+### Bounds Validation
+
+All count, size and offset calculations must
+be checked for integer overflow and file bounds.
+
+Unknown format values must be rejected before
+width calculation or allocation.
+
+The metadata size is independent of subsequent
+payload placement and alignment padding.
+
+Physical storage rules are defined below.
+Alignment requirements remain under review.
+
+## Physical Section Storage
+
+Section Header structures remain unchanged.
+
+### Uniform Section Size Semantics
+
+For ordinary sections:
+
+    data_size = meaningful logical size
+    section_size = data_size + padding
+
+Both values describe the section in its logical
+memory representation.
+
+The section type determines whether the section
+has a physical payload in the file.
+
+### HEADER
+
+Global section 0 is the shared container HEADER.
+It begins at file offset 0.
+
+    data_size = metadata_size
+    section_size = metadata_size + padding
+
+The HEADER physical file span is section_size.
+
+Runtime HEADER construction is a separate operation.
+
+### File-Backed Sections
+
+For CODE, INIT_DATA and CONSTANT_DATA:
+
+    physical_file_span = section_size
+
+The file contains the meaningful payload bytes
+and any trailing padding.
+
+### Memory-Only Sections
+
+The following existing section types represent
+storage created in memory by the loader:
+
+| Section type | Identifier |
+|---|---:|
+| UNINIT_DATA | 3 |
+| STACK | 10 |
+| HEAP | 11 |
+
+For these section types:
+
+    data_size = required logical storage size
+    section_size = data_size + padding
+    physical_file_span = 0
+
+Only section metadata is stored in the file.
+
+These sections do not advance the physical file cursor.
+
+UNINIT_DATA is zero-initialized during loading.
+
+STACK and HEAP sizes describe requested usable
+storage capacity, not current occupied memory.
+
+### Example
+
+| Section | data_size | section_size | File span |
+|---|---:|---:|---:|
+| CODE | 37 | 64 | 64 |
+| INIT_DATA | 7 | 16 | 16 |
+| UNINIT_DATA | 5000 | 8192 | 0 |
+| STACK | 65536 | 65536 | 0 |
+| HEAP | 1048576 | 1048576 | 0 |
+
+### Runtime Placement
+
+Physical file offsets are independent of runtime
+memory addresses.
+
+Existing granularity mechanisms are preserved.
+
+No additional Section Header fields are introduced.
+
+Runtime addresses and memory allocation remain
+the responsibility of the loader.
+
+## Program Entry
+
+For an executable package, local section 1
+is the initial CODE section.
+
+Program execution begins at the first byte
+of this section.
+
+No separate entry-point offset is required
+in the base container.
+
+The converter and linker must ensure that the
+entry code begins at this position.
+
+## Runtime HEADER
+
+The loader constructs the runtime HEADER
+and records the actual loaded section addresses.
+
+Runtime addresses are indexed by package-local
+section identifiers.
+
+Local section 0 identifies the runtime HEADER.
+
+Runtime addresses are not serialized inside
+the base container metadata.
+
+The exact runtime HEADER representation remains
+subject to implementation-stage review.
+
 ## Wire Serialization
 
 C declarations illustrate the logical field definitions.
@@ -253,16 +509,42 @@ byte-order-aware serialization and validation.
 
 ## Open Design Decisions
 
-- Exact four-byte magic signature.
-- New wire version and historical format detection.
 - Implementation of integer widths above 64 bits.
-- Package Layout load-type semantics.
+- Exact Runtime HEADER representation.
 - Mapping of Stage 09 target and ABI metadata.
-- Section alignment and logical zero-fill representation.
+- Section alignment and runtime placement.
 - Symbol and relocation serialization.
 
 These questions must not be resolved by silently
 changing approved field definitions.
+
+## Development Scope
+
+The immediate objective is to reproduce the
+previous UEEC research achievements using
+compiler-generated object modules.
+
+The processing pipeline is:
+
+    Source code
+        -> Compiler
+        -> ELF object
+        -> ELF parser
+        -> Intermediate Representation
+        -> UEEC converter
+        -> UEEC container
+        -> UEEC loader
+
+The existing ELF parser and Intermediate
+Representation remain independent components.
+
+Previously demonstrated UEEC functionality
+must be reproduced before introducing
+additional architectural features.
+
+Server distribution, client capability negotiation,
+specialized load images and advanced placement
+optimization are deferred.
 
 ## Development Policy
 

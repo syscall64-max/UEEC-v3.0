@@ -4,8 +4,8 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: bf51cbb
-- Development branch: stage-10-container-format
+- Current main baseline: 429abff
+- Development branch: stage-10-wire-design
 - Development started: 2026-12-22
 - Last updated: 2026-12-27
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
@@ -389,22 +389,36 @@ Date: 2026-12-27
 - File Header: 80 bits (10 bytes).
 - Package Header: 48 bits (6 bytes).
 - File magic field width: 32 bits.
+- Magic signature: UEEC (55 45 45 43).
+- Initial wire version: 1.
+- Little-endian indicator: 0.
+- Big-endian indicator: 1.
 - Global format field width: 8 bits.
 - Machine type field width: 8 bits.
 - Machine identifier field width: 12 bits.
 - System type field width: 4 bits.
 - System identifier field width: 11 bits.
 - Package section count field width: 6 bits.
-- Existing Package Layout structures: preserved.
+- Historical Package Layout: retained for reference.
+- Mandatory Package Layout table: omitted.
 - Existing Package Info structure: preserved.
 - Existing Section Header structures: preserved.
+- File organization and metadata size formulas: approved.
+- Uniform logical section size semantics: approved.
+- Memory-only sections: UNINIT_DATA, STACK and HEAP.
+- Memory-only section physical payload size: zero.
+- Executable entry: first byte of local CODE section 1.
+- Runtime HEADER construction: loader responsibility.
+- Serialized load-address tables: deferred.
+- Immediate objective: reproduce legacy UEEC functionality using compiler-generated object modules.
+- Advanced distribution and loading optimization: deferred.
 - Implementation: NOT STARTED.
 - Compilation and testing: NOT RUN.
 
 See [Stage 10 format specification](Linux/Base/10_container_format/FORMAT.md).
 
-The exact magic signature and new wire version
-remain open design decisions.
+The magic signature, initial wire version
+and byte-order indicators are owner-approved.
 
 ## Architecture Decisions
 
@@ -429,9 +443,9 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review the Stage 10 design checkpoint.
-2. Confirm the four-byte magic signature.
-3. Confirm the wire version and compatibility policy.
-4. Continue the remaining container design.
-5. Obtain owner approval before implementation.
+1. Review the revised base container specification.
+2. Obtain owner approval before implementation.
+3. Implement and validate UEEC wire-format primitives.
+4. Reproduce legacy UEEC functionality using compiler-generated object modules.
+5. Preserve previous research stages.
 6. Compile and validate only on the owner's local computer.
