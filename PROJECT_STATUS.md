@@ -4,8 +4,8 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: 21e6054
-- Development branch: stage-10-container-implementation
+- Current main baseline: 33e8a99
+- Development branch: stage-11-elf-to-ueec
 - Development started: 2026-12-22
 - Last updated: 2026-12-27
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
@@ -31,7 +31,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 08 | Multi-architecture ELF parser | Validation completed |
 | 09 | Intermediate Representation (IR) | Validation completed |
 | 10 | UEEC container format | Base implementation and validation completed |
-| 11 | ELF-to-UEEC converter | Planned |
+| 11 | ELF-to-UEEC converter | Initial profile implemented and validated |
 | 12 | UEEC reader and validator | Planned |
 | 13 | Symbol resolver integration | Planned |
 | 14 | Relocation engine integration | Planned |
@@ -447,6 +447,69 @@ See [Stage 10 format specification](Linux/Base/10_container_format/FORMAT.md).
 The magic signature, initial wire version
 and byte-order indicators are owner-approved.
 
+## Stage 11 — Experimental Results
+
+Location: Linux/Base/11_elf_to_ueec/
+
+Date: 2026-12-27
+
+- Implementation language: C17.
+- Initial target: Linux x86-64 LP64.
+- Source format: ELF64 little-endian ET_REL.
+- Container format: UEEC format 0.
+- ELF parser: reused from Stage 08.
+- Intermediate Representation: reused from Stage 09.
+- Container writer: reused from Stage 10.
+- Supported sections: CODE, INIT_DATA, CONSTANT_DATA and UNINIT_DATA.
+- Historical relocation, export and import definitions preserved.
+- Local ABS64 relocation conversion: PASS.
+- Historical FLAT16 relocation encoding: PASS.
+- Historical SIMPLE_FLAT16 export encoding: PASS.
+- Historical 16-bit import encoding: PASS.
+- Explicit library export selection: PASS.
+- Explicit named library imports: PASS.
+- Mixed RELOCATION and IMPORT conversion: PASS.
+- Overlapping relocation and import destinations rejected.
+- Compiler-generated reference ELF objects: 6.
+- Reference UEEC containers: 6.
+- Total reference container size: 698 bytes.
+- C test programs: 4.
+- Python validation scripts: 4.
+- Legacy structure assertions: PASS (35/35).
+- RELOCATION encoder checks: PASS (12/12).
+- EXPORT encoder checks: PASS (13/13).
+- IMPORT encoder checks: PASS (13/13).
+- Base converter regression: PASS (16/16).
+- ABS64 regression: PASS (14/14).
+- Package regression: PASS (20/20).
+- Mixed regression: PASS (17/17).
+- Total counted checks: PASS (140/140).
+- Previous-stage SHA-256 verification: PASS.
+- Stage 11 SHA-256 verification: PASS (12/12).
+- Complete standard regression: PASS.
+- ASan and UBSan regression: PASS.
+- Leak detection: enabled.
+- Sanitizer diagnostic files: 0.
+- Standard build restoration: PASS.
+- Stage 10 base container format: unchanged.
+- General relocation coverage: incomplete.
+- Runtime symbol resolution: NOT IMPLEMENTED.
+- Runtime relocation application: NOT IMPLEMENTED.
+- Runtime loading: NOT IMPLEMENTED.
+- Payload execution: NOT RUN.
+
+The counted checks include compile-time assertions
+and functional tests.
+
+The initial converter profile does not establish
+complete UEEC v2.0 functional equivalence.
+
+Historical UEEC v2.0 reference revision:
+
+    258789412afeb2255702ce182c175b5922ca6ad0
+
+See [Stage 11 experimental record](Linux/Base/11_elf_to_ueec/README.md).
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -470,9 +533,11 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 10 implementation and validation evidence.
-2. Preserve the validated Stage 10 reference artifacts.
-3. Begin Stage 11 ELF-to-UEEC converter implementation.
-4. Reuse the Stage 08 ELF parser and Stage 09 IR.
-5. Reproduce legacy UEEC functionality incrementally using compiler-generated object modules.
-6. Compile and validate only on the owner's local computer.
+1. Review Stage 11 implementation and validation evidence.
+2. Preserve the Stage 11 reference artifacts.
+3. Begin Stage 12 UEEC metadata reader and validator.
+4. Reuse the existing Stage 10 base container reader.
+5. Validate historical RELOCATION, EXPORT and IMPORT payloads.
+6. Prepare independent symbol resolution and relocation components.
+7. Continue reproducing historical UEEC v2.0 functionality incrementally.
+8. Compile and validate only on the owner's local computer.

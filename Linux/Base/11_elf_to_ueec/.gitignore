@@ -1,0 +1,6 @@
+/elf_to_ueec
+/test_legacy_layout
+/test_reloc_flat16
+/ueec_elf_plan.o
+/test_export_flat16
+/test_import16
