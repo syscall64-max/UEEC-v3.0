@@ -4,8 +4,8 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: 33e8a99
-- Development branch: stage-11-elf-to-ueec
+- Current main baseline: 4905e86
+- Development branch: stage-12-ueec-metadata
 - Development started: 2026-12-22
 - Last updated: 2026-12-27
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
@@ -32,7 +32,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 09 | Intermediate Representation (IR) | Validation completed |
 | 10 | UEEC container format | Base implementation and validation completed |
 | 11 | ELF-to-UEEC converter | Initial profile implemented and validated |
-| 12 | UEEC reader and validator | Planned |
+| 12 | UEEC reader and validator | Initial metadata profile implemented and validated |
 | 13 | Symbol resolver integration | Planned |
 | 14 | Relocation engine integration | Planned |
 | 15 | Multi-module linker | Planned |
@@ -510,6 +510,65 @@ Historical UEEC v2.0 reference revision:
 
 See [Stage 11 experimental record](Linux/Base/11_elf_to_ueec/README.md).
 
+## Stage 12 — Experimental Results
+
+Location: Linux/Base/12_ueec_metadata/
+
+Date: 2026-12-27
+
+- Implementation language: C17.
+- Functional metadata modules: 7.
+- C test programs: 6.
+- Inspection utilities: 1.
+- Python regression scripts: 1.
+- Existing Stage 10 container reader reused.
+- Existing Stage 11 historical definitions reused.
+- FLAT16 relocation decoder: PASS.
+- Independent Couple count widths: 16, 32 and 64 bits.
+- SIMPLE_FLAT16 export decoder: PASS.
+- Import16 decoder: PASS.
+- Named and ordinal import decoding: PASS.
+- Multi-library import decoding: PASS.
+- Package-local and global section mapping: PASS.
+- Shared section validation: PASS.
+- Package name retrieval: PASS.
+- Little Endian and Big Endian metadata decoding: PASS.
+- Initial Linux x86-64 reference validation: PASS.
+- Duplicate export name detection: PASS.
+- Duplicate import destination detection: PASS.
+- RELOCATION and IMPORT overlap detection: PASS.
+- Integrated package metadata validation: PASS.
+- Metadata inspection utility: implemented.
+- RELOCATION decoder checks: PASS (26/26).
+- EXPORT decoder checks: PASS (46/46).
+- IMPORT decoder checks: PASS (60/60).
+- Package View checks: PASS (11/11).
+- Reference validation checks: PASS (21/21).
+- Integrated package checks: PASS (18/18).
+- Positive controls: PASS (7/7).
+- Truncated prefixes: PASS (698/698).
+- Targeted mutations: PASS (31/31).
+- Unsupported profile checks: PASS (2/2).
+- Total counted checks: PASS (920/920).
+- Previous-stage SHA-256 artifact verification: PASS (177/177).
+- Pre-regression and post-regression comparisons: PASS (354/354).
+- Complete standard regression: PASS.
+- ASan and UBSan regression: PASS.
+- Leak detection: enabled.
+- Sanitizer diagnostic files: 0.
+- Standard build restoration: PASS.
+- New permanent binary reference artifacts: 0.
+- Base UEEC container format: unchanged.
+- Runtime symbol resolution: NOT IMPLEMENTED.
+- Runtime relocation application: NOT IMPLEMENTED.
+- Runtime loading: NOT IMPLEMENTED.
+- Payload execution: NOT RUN.
+
+The initial metadata validation profile is not a
+general architecture-independent runtime validator.
+
+See [Stage 12 experimental record](Linux/Base/12_ueec_metadata/README.md).
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -533,11 +592,12 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 11 implementation and validation evidence.
-2. Preserve the Stage 11 reference artifacts.
-3. Begin Stage 12 UEEC metadata reader and validator.
-4. Reuse the existing Stage 10 base container reader.
-5. Validate historical RELOCATION, EXPORT and IMPORT payloads.
-6. Prepare independent symbol resolution and relocation components.
-7. Continue reproducing historical UEEC v2.0 functionality incrementally.
-8. Compile and validate only on the owner's local computer.
+1. Review Stage 12 implementation and validation evidence.
+2. Preserve all validated previous-stage reference artifacts.
+3. Begin Stage 13 symbol resolver integration.
+4. Reuse validated package views and metadata decoders.
+5. Begin with explicit library registration and named symbol resolution.
+6. Validate missing and ambiguous dependencies.
+7. Keep symbol resolution independent of runtime address calculation.
+8. Continue reproducing historical UEEC v2.0 functionality incrementally.
+9. Compile and validate only on the owner's local computer.
