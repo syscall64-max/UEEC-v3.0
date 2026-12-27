@@ -4,10 +4,10 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: bcf6bf5
-- Development branch: stage-07-multi-architecture
+- Current main baseline: 31ef62b
+- Development branch: stage-08-elf-parser
 - Development started: 2026-12-22
-- Last updated: 2026-12-23
+- Last updated: 2026-12-27
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
 
 ## Research Objective
@@ -28,6 +28,17 @@ The original UEEC repository is preserved as an independent research foundation.
 | 05 | Relocation analysis | Validation completed |
 | 06 | Multiple object modules | Validation completed |
 | 07 | Multi-architecture analysis | Static validation completed |
+| 08 | Multi-architecture ELF parser | Validation completed |
+| 09 | Intermediate Representation (IR) | Planned |
+| 10 | UEEC container format | Planned |
+| 11 | ELF-to-UEEC converter | Planned |
+| 12 | UEEC reader and validator | Planned |
+| 13 | Symbol resolver integration | Planned |
+| 14 | Relocation engine integration | Planned |
+| 15 | Multi-module linker | Planned |
+| 16 | Runtime loader | Planned |
+| 17 | Controlled payload execution | Planned |
+| 18 | Multi-architecture extension | Planned |
 
 ## Stage 00 — Experimental Results
 
@@ -256,6 +267,63 @@ must be considered independently.
 The research records candidate requirements without
 finalizing the UEEC binary format.
 
+## Stage 08 — Experimental Results
+
+Location: Linux/Base/08_elf_parser/
+
+Validation date: 2026-12-27
+
+- Compiler: GCC 15.2.0
+- Implementation language: C17
+- Functional parser modules: 7
+- Inspection utilities: 8
+- Unit test executables: 7
+- Target configurations: 8
+- ELF classes: ELF32 and ELF64
+- Byte orders: Little Endian and Big Endian
+- Integrated ELF files: 58
+- ET_REL files: 49
+- ET_EXEC files: 9
+- Integrated section count: 573
+- Integrated symbol tables: 58
+- Integrated symbols: 461
+- Integrated relocation tables: 25
+- REL records: 7
+- RELA records: 43
+- File-backed payload bytes: 22972
+- Logical zero-fill bytes: 49152
+- Full executable rebuild: PASS (15/15)
+- Unit tests: PASS (942/942)
+- Reference comparisons: PASS (398/398)
+- Malformed ELF and control tests: PASS (400/400)
+- Parser validation subtotal: PASS (1740/1740)
+- Stage 01-07 SHA-256 comparison: PASS (157/157)
+- Total counted checks: PASS (1897/1897)
+- Previous-stage tracked files: unchanged
+- Program header table parsing: NOT IMPLEMENTED
+- Automatic symbol resolution: NOT IMPLEMENTED
+- Relocation application by the parser: NOT IMPLEMENTED
+- Target payload execution: NOT RUN
+
+See [Stage 08 experimental record](Linux/Base/08_elf_parser/README.md).
+
+The parser decodes ELF identification, headers,
+sections, strings, payloads, symbols and relocations
+without executing target machine code.
+
+Both ELF classes and both byte orders are supported
+within the documented parser scope.
+
+The validation includes 392 malformed ELF inputs
+and eight unmodified positive controls.
+
+The results establish the input-processing foundation
+for the future UEEC Intermediate Representation.
+
+ELF parsing, IR construction, serialization,
+symbol resolution, relocation and runtime loading
+remain separate architectural responsibilities.
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -263,6 +331,11 @@ finalizing the UEEC binary format.
 - Preserve minimal, reproducible reference implementations.
 - Derive UEEC format requirements from experimental results.
 - Do not finalize binary header structures until sufficient evidence exists.
+- Separate source object parsing from the UEEC container format.
+- Introduce a normalized Intermediate Representation before serialization.
+- Preserve target architecture, ABI and byte-order metadata.
+- Keep parsing, symbol resolution, relocation and runtime loading independent.
+- Preserve previous-stage research modules and reference artifacts.
 
 ## Development Policy
 
@@ -274,9 +347,10 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 07 documentation and artifacts.
-2. Obtain owner approval for the Stage 07 commit.
+1. Review Stage 08 documentation and artifacts.
+2. Obtain owner approval for the Stage 08 commit.
 3. Verify repository-level GitHub Actions disablement.
-4. Push and open Stage 07 pull request after approval.
+4. Push and open Stage 08 pull request after approval.
 5. Merge after owner review and approval.
-6. Review accumulated research and approve the next development phase.
+6. Synchronize the local main baseline.
+7. Begin Stage 09 — Intermediate Representation (IR).
