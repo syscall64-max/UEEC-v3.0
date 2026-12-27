@@ -1,0 +1,15 @@
+/elf_info
+/test_elf_ident
+/elf_header_info
+/test_elf_header
+/elf_section_info
+/test_elf_section
+/elf_string_info
+/test_elf_string
+/elf_payload_info
+/test_elf_payload
+/elf_symbol_info
+/test_elf_symbol
+/elf_relocation_info
+/test_elf_relocation
+/elf_inspect
