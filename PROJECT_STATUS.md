@@ -4,8 +4,8 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: 39c27f0
-- Development branch: stage-09-ir
+- Current main baseline: bf51cbb
+- Development branch: stage-10-container-format
 - Development started: 2026-12-22
 - Last updated: 2026-12-27
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
@@ -30,7 +30,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 07 | Multi-architecture analysis | Static validation completed |
 | 08 | Multi-architecture ELF parser | Validation completed |
 | 09 | Intermediate Representation (IR) | Validation completed |
-| 10 | UEEC container format | Planned |
+| 10 | UEEC container format | Design checkpoint recorded |
 | 11 | ELF-to-UEEC converter | Planned |
 | 12 | UEEC reader and validator | Planned |
 | 13 | Symbol resolver integration | Planned |
@@ -380,6 +380,32 @@ and are not a sum of unique independent tests.
 The IR is an in-memory representation.
 It does not define the final UEEC container format.
 
+## Stage 10 — Design Checkpoint
+
+Location: Linux/Base/10_container_format/
+
+Date: 2026-12-27
+
+- File Header: 80 bits (10 bytes).
+- Package Header: 48 bits (6 bytes).
+- File magic field width: 32 bits.
+- Global format field width: 8 bits.
+- Machine type field width: 8 bits.
+- Machine identifier field width: 12 bits.
+- System type field width: 4 bits.
+- System identifier field width: 11 bits.
+- Package section count field width: 6 bits.
+- Existing Package Layout structures: preserved.
+- Existing Package Info structure: preserved.
+- Existing Section Header structures: preserved.
+- Implementation: NOT STARTED.
+- Compilation and testing: NOT RUN.
+
+See [Stage 10 format specification](Linux/Base/10_container_format/FORMAT.md).
+
+The exact magic signature and new wire version
+remain open design decisions.
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -403,10 +429,9 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 09 documentation and artifacts.
-2. Obtain owner approval for the Stage 09 commit.
-3. Verify repository-level GitHub Actions disablement.
-4. Push and open Stage 09 pull request after approval.
-5. Merge after owner review and approval.
-6. Synchronize the local main baseline.
-7. Begin Stage 10 — UEEC Container Format.
+1. Review the Stage 10 design checkpoint.
+2. Confirm the four-byte magic signature.
+3. Confirm the wire version and compatibility policy.
+4. Continue the remaining container design.
+5. Obtain owner approval before implementation.
+6. Compile and validate only on the owner's local computer.
