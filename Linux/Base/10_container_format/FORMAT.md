@@ -5,10 +5,11 @@
 - Project generation: UEEC v3.0
 - Date: 2026-12-27
 - Baseline: bf51cbb
-- Status: Owner-approved structural decisions;
-  complete wire specification pending.
-- Implementation: NOT STARTED
-- Compilation and testing: NOT RUN
+- Status: Base container implementation completed;
+  deferred architectural decisions remain open.
+- Implementation: COMPLETED within documented scope
+- Local compilation and testing: PASS
+- Sanitizer validation: PASS
 
 ## Historical References
 
@@ -105,6 +106,9 @@ The encoded integer width is defined mathematically:
 
 The upper values describe theoretical encoding
 capacity, not implemented format support.
+
+The current implementation supports format values
+0, 1 and 2.
 
 Implementations must reject unsupported format values
 before performing width calculations, allocations,
@@ -360,7 +364,20 @@ The name lengths are stored as unsigned bytes.
 
     L = sum(name_lengths)
 
-Package name indexes are 16-bit values.
+Package name indexes are 16-bit values in
+the file's byte order.
+
+Name indexes are zero-based.
+
+Every package name index must be smaller
+than the name count.
+
+Name lengths range from 1 to 255 bytes.
+
+Names are length-delimited byte sequences.
+A terminating NUL byte is not required.
+
+Multiple packages may reference the same name.
 
 ### Bounds Validation
 
@@ -407,12 +424,15 @@ Runtime HEADER construction is a separate operation.
 
 ### File-Backed Sections
 
-For CODE, INIT_DATA and CONSTANT_DATA:
+For CODE, INIT_DATA, CONSTANT_DATA, RELOCATION,
+EXPORT, IMPORT, DEBUG, TLS, RESOURCE and METADATA:
 
     physical_file_span = section_size
 
 The file contains the meaningful payload bytes
 and any trailing padding.
+
+TLS runtime interpretation remains deferred.
 
 ### Memory-Only Sections
 
@@ -504,8 +524,26 @@ The File Header occupies exactly 10 wire bytes.
 The Package Header occupies exactly 6 wire bytes,
 independently of the compiler's structure layout.
 
+The Package Header is serialized as a logical
+48-bit unsigned value in the file's byte order.
+
 Future readers and writers must use explicit
 byte-order-aware serialization and validation.
+
+## Reference Implementation Behavior
+
+The current Writer emits zero-valued padding.
+
+The current Reader accepts arbitrary padding bytes
+and rejects unexpected trailing file bytes.
+
+Unknown section type identifiers and unsupported
+format values are rejected.
+
+These checks establish structural validity only.
+
+See README.md for experimental results and
+implementation boundaries.
 
 ## Open Design Decisions
 
