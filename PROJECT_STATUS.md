@@ -4,8 +4,8 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: 429abff
-- Development branch: stage-10-wire-design
+- Current main baseline: 21e6054
+- Development branch: stage-10-container-implementation
 - Development started: 2026-12-22
 - Last updated: 2026-12-27
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
@@ -30,7 +30,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 07 | Multi-architecture analysis | Static validation completed |
 | 08 | Multi-architecture ELF parser | Validation completed |
 | 09 | Intermediate Representation (IR) | Validation completed |
-| 10 | UEEC container format | Design checkpoint recorded |
+| 10 | UEEC container format | Base implementation and validation completed |
 | 11 | ELF-to-UEEC converter | Planned |
 | 12 | UEEC reader and validator | Planned |
 | 13 | Symbol resolver integration | Planned |
@@ -380,7 +380,7 @@ and are not a sum of unique independent tests.
 The IR is an in-memory representation.
 It does not define the final UEEC container format.
 
-## Stage 10 — Design Checkpoint
+## Stage 10 — Experimental Results
 
 Location: Linux/Base/10_container_format/
 
@@ -412,8 +412,35 @@ Date: 2026-12-27
 - Serialized load-address tables: deferred.
 - Immediate objective: reproduce legacy UEEC functionality using compiler-generated object modules.
 - Advanced distribution and loading optimization: deferred.
-- Implementation: NOT STARTED.
-- Compilation and testing: NOT RUN.
+- Implementation language: C17.
+- Functional implementation modules: 7.
+- C test programs: 13.
+- Inspection utilities: 1.
+- Independent Python validation scripts: 2.
+- Reference UEEC containers: 8.
+- Total reference bytes: 1680.
+- Supported format values: 0, 1 and 2.
+- Supported byte orders: Little Endian and Big Endian.
+- Functional checks: PASS (896/896).
+- Independent comparisons: PASS (276/276).
+- Malformed validation: PASS (1896/1896).
+- Positive controls: 16.
+- Truncated prefixes: 1680.
+- Targeted mutations: 200.
+- Previous-stage SHA-256 comparison: PASS (157/157).
+- Reference SHA-256 comparison: PASS (8/8).
+- Regenerated SHA-256 comparison: PASS (8/8).
+- Complete standard regression: PASS.
+- Sanitizer regression: PASS.
+- Total standard counted checks: PASS (3068/3068).
+- ELF-to-UEEC conversion: NOT IMPLEMENTED.
+- Runtime loading: NOT IMPLEMENTED.
+- Payload execution: NOT RUN.
+
+The test categories overlap and are not a count of
+unique independent test cases.
+
+See [Stage 10 experimental record](Linux/Base/10_container_format/README.md).
 
 See [Stage 10 format specification](Linux/Base/10_container_format/FORMAT.md).
 
@@ -443,9 +470,9 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review the revised base container specification.
-2. Obtain owner approval before implementation.
-3. Implement and validate UEEC wire-format primitives.
-4. Reproduce legacy UEEC functionality using compiler-generated object modules.
-5. Preserve previous research stages.
+1. Review Stage 10 implementation and validation evidence.
+2. Preserve the validated Stage 10 reference artifacts.
+3. Begin Stage 11 ELF-to-UEEC converter implementation.
+4. Reuse the Stage 08 ELF parser and Stage 09 IR.
+5. Reproduce legacy UEEC functionality incrementally using compiler-generated object modules.
 6. Compile and validate only on the owner's local computer.

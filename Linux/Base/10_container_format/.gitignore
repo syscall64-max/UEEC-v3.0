@@ -1,0 +1,15 @@
+/test_ueec_layout
+/test_ueec_wire
+/test_ueec_package
+/test_ueec_sections
+/test_ueec_container_layout
+/test_ueec_storage
+/test_ueec_mapping
+/test_ueec_names
+/test_ueec_writer_plan
+/test_ueec_writer
+/test_ueec_reader_metadata
+/test_ueec_reader
+/ueec_info
+/test_ueec_roundtrip
+/*.o
