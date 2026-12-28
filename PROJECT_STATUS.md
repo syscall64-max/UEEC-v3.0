@@ -4,10 +4,10 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: 4905e86
-- Development branch: stage-12-ueec-metadata
+- Current main baseline: e0c5a75
+- Development branch: stage-13-symbol-resolver
 - Development started: 2026-12-22
-- Last updated: 2026-12-27
+- Last updated: 2026-12-28
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
 
 ## Research Objective
@@ -33,7 +33,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 10 | UEEC container format | Base implementation and validation completed |
 | 11 | ELF-to-UEEC converter | Initial profile implemented and validated |
 | 12 | UEEC reader and validator | Initial metadata profile implemented and validated |
-| 13 | Symbol resolver integration | Planned |
+| 13 | Symbol resolver integration | Initial profile implemented and validated |
 | 14 | Relocation engine integration | Planned |
 | 15 | Multi-module linker | Planned |
 | 16 | Runtime loader | Planned |
@@ -569,6 +569,59 @@ general architecture-independent runtime validator.
 
 See [Stage 12 experimental record](Linux/Base/12_ueec_metadata/README.md).
 
+## Stage 13 — Experimental Results
+
+Location: Linux/Base/13_symbol_resolver/
+
+Documentation date: 2026-12-28
+
+- Implementation language: C17.
+- Functional resolver modules: 6.
+- C test programs: 7.
+- Inspection utilities: 1.
+- Independent Python regression scripts: 1.
+- Historical explicit library registration preserved.
+- Initial registry capacity: 128 libraries.
+- Named export lookup: implemented.
+- Named import resolution: implemented.
+- Automatic dependency discovery: implemented.
+- Dependency-first ordering: implemented.
+- Dependency cycle detection: implemented.
+- Symbol binding plan: implemented.
+- Twelve-library integration chain: PASS.
+- Twenty-four resolved chain bindings: PASS.
+- Binding plan rollback: PASS.
+- Library Registry checks: PASS (24/24).
+- Export Lookup checks: PASS (20/20).
+- Import Resolution checks: PASS (24/24).
+- Dependency Graph checks: PASS (21/21).
+- Automatic Dependency Graph checks: PASS (18/18).
+- Binding Plan checks: PASS (19/19).
+- Multi-Library Integration checks: PASS (17/17).
+- Independent CLI regression: PASS (261/261).
+- Positive controls: 7.
+- Negative controls: 20.
+- Truncated prefixes: 234.
+- Total counted checks: PASS (404/404).
+- Previous-stage artifact verification: PASS (177/177).
+- Pre-regression and post-regression SHA-256 comparisons: PASS (354/354).
+- Complete standard regression: PASS.
+- ASan and UBSan regression: PASS.
+- Leak detection: enabled.
+- Sanitizer diagnostic files: 0.
+- Standard build restoration: PASS.
+- New permanent binary reference artifacts: 0.
+- Base UEEC container format: unchanged.
+- Initial CLI: single-package containers.
+- Initial resolver regression: little-endian containers.
+- Ordinal symbol resolution: NOT IMPLEMENTED.
+- Runtime address calculation: NOT IMPLEMENTED.
+- Runtime relocation application: NOT IMPLEMENTED.
+- Runtime loading: NOT IMPLEMENTED.
+- Payload execution: NOT RUN.
+
+See [Stage 13 experimental record](Linux/Base/13_symbol_resolver/README.md).
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -592,12 +645,12 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 12 implementation and validation evidence.
+1. Review Stage 13 implementation and validation evidence.
 2. Preserve all validated previous-stage reference artifacts.
-3. Begin Stage 13 symbol resolver integration.
-4. Reuse validated package views and metadata decoders.
-5. Begin with explicit library registration and named symbol resolution.
-6. Validate missing and ambiguous dependencies.
-7. Keep symbol resolution independent of runtime address calculation.
-8. Continue reproducing historical UEEC v2.0 functionality incrementally.
+3. Begin Stage 14 relocation engine integration.
+4. Reuse validated RELOCATION metadata and symbol binding plans.
+5. Keep runtime address calculation independent of symbol resolution.
+6. Begin with the existing Linux x86-64 ABS64 profile.
+7. Preserve the approved UEEC container wire format.
+8. Continue reproducing historical UEEC v2.0 functionality.
 9. Compile and validate only on the owner's local computer.
