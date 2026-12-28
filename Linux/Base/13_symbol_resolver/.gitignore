@@ -1,0 +1,14 @@
+/ueec_registry.o
+/test_registry
+/ueec_export_lookup.o
+/test_export_lookup
+/ueec_import_resolve.o
+/test_import_resolve
+/ueec_dependency_graph.o
+/test_dependency_graph
+/ueec_dependency_build.o
+/test_dependency_build
+/ueec_binding_plan.o
+/test_binding_plan
+/test_binding_graph
+/ueec_resolve_info
