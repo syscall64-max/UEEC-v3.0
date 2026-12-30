@@ -4,10 +4,10 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: e0c5a75
-- Development branch: stage-13-symbol-resolver
+- Current main baseline: 4e9fc03
+- Development branch: stage-14-relocation-engine
 - Development started: 2026-12-22
-- Last updated: 2026-12-28
+- Last updated: 2026-12-30
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
 
 ## Research Objective
@@ -34,7 +34,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 11 | ELF-to-UEEC converter | Initial profile implemented and validated |
 | 12 | UEEC reader and validator | Initial metadata profile implemented and validated |
 | 13 | Symbol resolver integration | Initial profile implemented and validated |
-| 14 | Relocation engine integration | Planned |
+| 14 | Relocation engine integration | Initial profile implemented and validated |
 | 15 | Multi-module linker | Planned |
 | 16 | Runtime loader | Planned |
 | 17 | Controlled payload execution | Planned |
@@ -622,6 +622,61 @@ Documentation date: 2026-12-28
 
 See [Stage 13 experimental record](Linux/Base/13_symbol_resolver/README.md).
 
+## Stage 14 — Experimental Results
+
+Location: Linux/Base/14_relocation_engine/
+
+Validation date: 2026-12-30
+
+- Implementation language: C17.
+- Initial target: Linux x86-64 LP64.
+- Functional modules: 7.
+- C test programs: 8.
+- ABS64 arithmetic and serialization: PASS.
+- Package-local address maps: PASS.
+- Local relocation planning: PASS.
+- Named import relocation planning: PASS.
+- Combined patch planning: PASS.
+- Cross-package address conflict detection: PASS.
+- Complete section-range validation: PASS.
+- Two-phase patch application: PASS.
+- Destination buffer overlap detection: PASS.
+- Failed preflight preserves destination bytes: PASS.
+- Integrated relocation engine: PASS.
+- Transitive twelve-library integration: PASS.
+- Generated mixed library fixtures: 11.
+- Transitive local relocation patches: 11.
+- Transitive import patches: 24.
+- Total transitive patches: 35.
+- ABS64 checks: PASS (27/27).
+- Address Map checks: PASS (28/28).
+- Local Relocation checks: PASS (24/24).
+- Import Relocation checks: PASS (31/31).
+- Combined Patch Plan checks: PASS (30/30).
+- Patch Application checks: PASS (31/31).
+- Integrated Engine checks: PASS (25/25).
+- Transitive Integration checks: PASS (16/16).
+- Total functional checks: PASS (212/212).
+- Previous-stage reference artifact verification: PASS (177/177).
+- Pre-regression and post-regression comparisons: PASS (354/354).
+- Complete standard regression: PASS.
+- ASan and UBSan regression: PASS (212/212).
+- Leak detection: enabled.
+- Sanitizer diagnostic files: 0.
+- Standard build restoration: PASS.
+- New permanent binary reference artifacts: 0.
+- Base UEEC container format: unchanged.
+- Shared-section patch coalescing: DEFERRED.
+- Runtime virtual memory mapping: NOT IMPLEMENTED.
+- Runtime memory protection: NOT IMPLEMENTED.
+- Native payload execution: NOT RUN.
+
+The initial relocation profile applies validated patches
+to controlled writable buffers. It does not constitute
+a complete runtime loader.
+
+See [Stage 14 experimental record](Linux/Base/14_relocation_engine/README.md).
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -645,12 +700,12 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 13 implementation and validation evidence.
+1. Review Stage 14 implementation and validation evidence.
 2. Preserve all validated previous-stage reference artifacts.
-3. Begin Stage 14 relocation engine integration.
-4. Reuse validated RELOCATION metadata and symbol binding plans.
-5. Keep runtime address calculation independent of symbol resolution.
-6. Begin with the existing Linux x86-64 ABS64 profile.
-7. Preserve the approved UEEC container wire format.
-8. Continue reproducing historical UEEC v2.0 functionality.
+3. Begin Stage 15 Multi-module Linker.
+4. Investigate consolidation of independently compiled modules.
+5. Preserve package-local section identities.
+6. Reuse validated symbol-binding and relocation components.
+7. Validate multi-package container construction.
+8. Continue toward the UEEC runtime loader.
 9. Compile and validate only on the owner's local computer.
