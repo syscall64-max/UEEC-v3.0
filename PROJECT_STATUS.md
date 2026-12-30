@@ -4,8 +4,8 @@
 
 - Repository: syscall64-max/UEEC-v3.0
 - Initial main commit: b0f5bef
-- Current main baseline: 4e9fc03
-- Development branch: stage-14-relocation-engine
+- Current main baseline: b5b7b19
+- Development branch: stage-15-multi-module-linker
 - Development started: 2026-12-22
 - Last updated: 2026-12-30
 - Local environment: Ubuntu 26.04.1 LTS, x86-64
@@ -35,7 +35,7 @@ The original UEEC repository is preserved as an independent research foundation.
 | 12 | UEEC reader and validator | Initial metadata profile implemented and validated |
 | 13 | Symbol resolver integration | Initial profile implemented and validated |
 | 14 | Relocation engine integration | Initial profile implemented and validated |
-| 15 | Multi-module linker | Planned |
+| 15 | Multi-module linker | Initial profile implemented and validated |
 | 16 | Runtime loader | Planned |
 | 17 | Controlled payload execution | Planned |
 | 18 | Multi-architecture extension | Planned |
@@ -677,6 +677,84 @@ a complete runtime loader.
 
 See [Stage 14 experimental record](Linux/Base/14_relocation_engine/README.md).
 
+## Stage 15 — Experimental Results
+
+Location: Linux/Base/15_multi_module_linker/
+
+Validation date: 2026-12-30
+
+- Implementation language: C17.
+- Initial target: Linux x86-64 LP64.
+- Functional linker modules: 5.
+- C test programs: 5.
+- Command-line utilities: 1.
+- Python regression scripts: 2.
+- New C fixture sources: 2.
+- Independent single-package input validation: PASS.
+- Multi-package container construction: PASS.
+- Local section identity preservation: PASS.
+- Global section mapping: PASS.
+- Package name table construction: PASS.
+- Duplicate package name rejection: PASS.
+- Memory-only section preservation: PASS.
+- Little Endian and Big Endian containers: PASS.
+- Combined 16/32/64-bit input formats: PASS.
+- Mixed metadata byte order rejection: PASS.
+- Automatic format promotion: PASS.
+- Synthetic format promotion packages: 256.
+- Promoted HEADER size: 71700 bytes.
+- Promoted output format: 32-bit.
+- Integrated named symbol resolution: PASS.
+- Independent program root selection: PASS.
+- Transitive twelve-library integration: PASS.
+- Resolved transitive symbol bindings: 24.
+- Missing dependency rejection: PASS.
+- Dependency cycle rejection: PASS.
+- Non-overwriting output publication: PASS.
+- Compiler-generated ELF objects: 5.
+- Compiler-generated UEEC packages: 5.
+- Compiler pipeline output size: 612 bytes.
+- Compiler pipeline program roots: 3.
+- Function and data symbol import/export: PASS.
+- Root-independent serialized output: PASS.
+- Original object and package preservation: PASS.
+- Input Validation checks: PASS (36/36).
+- Global Mapping checks: PASS (28/28).
+- Name Table checks: PASS (28/28).
+- Container Construction checks: PASS (29/29).
+- Integrated Binding checks: PASS (25/25).
+- Compiler Pipeline checks: PASS (25/25).
+- Independent CLI regression: PASS (750/750).
+- Positive controls: 22.
+- Negative controls: 24.
+- Truncated prefixes: 698.
+- File safety checks: 6.
+- Total counted checks: PASS (921/921).
+- Previous-stage artifact verification: PASS (177/177).
+- Pre-regression and post-regression comparisons: PASS (354/354).
+- Complete standard regression: PASS.
+- ASan and UBSan regression: PASS (921/921).
+- Leak detection: enabled.
+- Sanitizer diagnostic files: 0.
+- Standard build restoration: PASS.
+- New permanent binary reference artifacts: 0.
+- Base UEEC container format: unchanged.
+- Shared-section placement: DEFERRED.
+- Runtime loader: NOT IMPLEMENTED.
+- Native payload execution: NOT RUN.
+- Large real-world application compatibility: NOT ESTABLISHED.
+
+The compiler-integrated construction pipeline preserves
+the independent package identities of object modules.
+
+The 256-package experiment validates structural format
+promotion, not native execution.
+
+The twelve-library chain uses synthetic library packages
+constructed from validated reference sections.
+
+See [Stage 15 experimental record](Linux/Base/15_multi_module_linker/README.md).
+
 ## Architecture Decisions
 
 - Begin with Linux x86-64.
@@ -700,12 +778,12 @@ GitHub Actions must not execute automated builds or tests. The repository-level 
 
 ## Next Actions
 
-1. Review Stage 14 implementation and validation evidence.
+1. Review Stage 15 implementation and validation evidence.
 2. Preserve all validated previous-stage reference artifacts.
-3. Begin Stage 15 Multi-module Linker.
-4. Investigate consolidation of independently compiled modules.
-5. Preserve package-local section identities.
-6. Reuse validated symbol-binding and relocation components.
-7. Validate multi-package container construction.
-8. Continue toward the UEEC runtime loader.
+3. Prepare Paper XII on the compiler-integrated UEEC toolchain.
+4. Begin Stage 16 Runtime Loader architecture design.
+5. Reuse validated container, metadata and symbol-binding components.
+6. Integrate the Stage 14 relocation engine into runtime loading.
+7. Establish runtime memory layout, alignment and protection policies.
+8. Prepare controlled payload execution experiments.
 9. Compile and validate only on the owner's local computer.
