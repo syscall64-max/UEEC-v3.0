@@ -1,0 +1,15 @@
+/ueec_abs64.o
+/test_abs64
+/ueec_address_map.o
+/test_address_map
+/ueec_local_relocation.o
+/test_local_relocation
+/ueec_import_relocation.o
+/test_import_relocation
+/ueec_patch_plan.o
+/test_patch_plan
+/ueec_patch_apply.o
+/test_patch_apply
+/ueec_relocation_engine.o
+/test_relocation_engine
+/test_relocation_graph
