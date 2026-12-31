@@ -1,0 +1,23 @@
+cff-version: "1.2.0"
+message: "If you use UEEC in research, please cite the software and the related preprint."
+type: software
+title: "UEEC v3.0: Unified Executable & Ecosystem Container"
+authors:
+  - family-names: "Modebadze"
+    given-names: "George"
+    orcid: "https://orcid.org/0009-0006-3590-0158"
+    affiliation: "Ilia State University, Georgia"
+repository-code: "https://github.com/syscall64-max/UEEC-v3.0"
+url: "https://github.com/syscall64-max/UEEC-v3.0"
+license: MIT
+preferred-citation:
+  type: article
+  status: preprint
+  title: "UEEC v3.0: From Experimental Architecture to a Compiler-Integrated Executable Toolchain"
+  authors:
+    - family-names: "Modebadze"
+      given-names: "George"
+      orcid: "https://orcid.org/0009-0006-3590-0158"
+  year: 2026
+  doi: "10.5281/zenodo.25789158"
+  url: "https://doi.org/10.5281/zenodo.25789158"
